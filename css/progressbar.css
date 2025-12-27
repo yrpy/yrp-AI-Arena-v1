@@ -1,0 +1,18 @@
+.progress-container {
+  width: 100%; /* Or a specific pixel width */
+  background-color: #373839; /* Light grey track */
+  border-radius: 10px; /* Rounded corners */
+  overflow: hidden; /* Ensures inner bar stays within rounded corners */
+  height: 10px; /* Bar height */
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%; /* Start at 0% width */
+  background-color: #4caf50; /* Green fill color */
+  text-align: center;
+  line-height: 10px; /* Center text vertically if you add a label */
+  color: white;
+  /* Add a smooth transition for width changes */
+  transition: width 0.4s ease;
+}

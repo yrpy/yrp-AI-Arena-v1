@@ -1,0 +1,49 @@
+.tblBox{
+    width: 1000px; margin: 20px auto;
+}
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%; background: #212121;
+}
+
+td, th {
+  border: 1px solid #161616;
+  padding: 8px;
+}
+
+/* tr:nth-child(even){background-color: #212121;} */
+
+tr:hover {background-color: #161616;}
+tr:hover .action-btn {
+    visibility: visible; /* Or 'block', depending on your layout needs */
+}
+ td .action-btn{visibility: hidden;}
+
+.badge{
+  color: #ebebeb;
+  padding: 4px 8px;
+  text-align: center;
+  border-radius: 5px;
+}
+.badge_easy{ background-color: #00797a; padding: 5px; }
+.badge_medium{ background-color: #cf8935; padding: 5px; }
+.badge_hard{ background-color: #c1294f; padding: 5px; }
+.icon_right{
+    background: url('../images/icons/icon_right.png');
+    display: inline-block; width: 20px; height: 20px;
+}
+.icon_user{
+    background: url('../images/icons/icon_user.png');
+    display: inline-block; width: 20px; height: 20px;
+}
+.icon_file{
+    background: url('../images/icons/icon_file.png');
+    display: inline-block; width: 20px; height: 20px;
+}
+
+.alignCenter{display: flex; align-items: center;}
+
+/* .light-section */
+.light-section table { background: #000; color: #FFF; }
+/* .light-section table tr:hover {background-color: #f1f1f1;} */

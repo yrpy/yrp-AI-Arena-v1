@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Arena</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/progressbar.css">
+<!--     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="mySection" class="dark-section">
+        <header>
+            <div class="logo">
+                <b class="logoSub1">Vibe Arena Keep</b> <span class="logoSub2">Lambdas Warm</span>
+            </div>
+            <ul class="headerRight">
+                <li><a class="headerLink" href="dashboard.html">Dashboard</a></li>
+                <li><button class="btn btnDark">Register</button></li>
+                <li><a class="btn40px btn40pxDark" href="javascript:void(0)" onclick="changeClass()">&nbsp;</a></li>
+            </ul>
+        </header>
+        <section class="statusBar">
+            <section class="bar">
+                <div> Current Score:</div>
+                <div class="blueHead"> 308,898 pts</div>
+            </section>
+            <!-- progress 1 -->
+            <section class="bar">
+                <div><a class="icon icon_time_elapsed" href="javascript:void(0)">&nbsp;</a> Time Elapsed</div>
+                <div class="progress-container">
+                    <div class="progress-bar bar1"></div>
+                </div>
+                <div>350s / 3,000</div>
+            </section>
+             <!-- progress 2 -->
+            <section class="bar">
+                <div><a class="icon icon_prompts_left" href="javascript:void(0)">&nbsp;</a> Prompts Left</div>
+                <div class="progress-container">
+                    <div class="progress-bar bar2"></div>
+                </div>
+                <div>2/5</div>
+            </section>
+             <!-- progress 3 -->
+            <section class="bar">
+                <div><a class="icon icon_prompts_speed" href="javascript:void(0)">&nbsp;</a> Prompt Speed</div>
+                <div class="progress-container">
+                    <div class="progress-bar bar3"></div>
+                </div>
+                <div>1.5s</div>
+            </section>
+             <!-- Accuracy 4 -->
+            <section class="bar">
+                <div><a class="icon icon_accuracy" href="javascript:void(0)">&nbsp;</a> Accuracy</div>
+                <div class="progress-container">
+                    <div class="progress-bar bar4"></div>
+                </div>
+                <div>10%</div>
+            </section>
+        </section>
+        <section class="mainContent">
+            <div id="openMain" class="openMain">
+                <span class="openBox" href="javascript:void(0)" onclick="showIt('aside');closeIt('openMain')">></span>
+            </div>
+            <aside id="aside">
+                <div class="tabs">
+                    <ul id="myList">
+                        <li class="active"><a class="icon icon_problem" href="javascript:void(0)">&nbsp;</a> Problem</li>
+                        <li><a class="icon icon_structure" href="javascript:void(0)">&nbsp;</a> Structure</li>
+                    </ul>
+                    <a href="javascript:void(0)" onclick="closeIt('aside');showIt('openMain')">X</a>
+                </div>
+                <ul id="myListContent" class="tabsContent">
+                    <li class="content active" style="max-height: 390px;">
+                        <div><h4>Keep Lambdas Warm</h4>
+Your task is to prompt Gemini to generate Java code for a class that keeps lambdas warm.
+
+Please generate a Java class named LambdaWarmUpManager that takes a LambdaWarmUpConfig object in its constructor. This manager should maintain the desired number of warm instances for each lambda function specified in the configuration.
+
+The LambdaWarmUpManager should have the following methods:
+getWarmCount(String functionName): Returns the current number of warm instances for the given lambda function.
+request(String functionName): Simulates a request for a lambda function. This method should update the internal state of the manager to track recent requests. 
+
+For this POC, you don't need to implement any actual lambda invocation. manage(): This method should be called periodically (e.g., by a timer). It should check the last request times for each lambda function and decide if any warm instances should be "undeployed" (simulated). If a warm instance hasn't been requested within the keepAliveDuration specified in the LambdaWarmUpConfig, it should be considered for undeployment. For this POC, you don't need to actually undeploy anything; simply update the internal tracking of warm counts.
+
+For the LambdaWarmUpConfig, assume it will contain:
+lambdaCounts: A map where the key is the lambda function name (String) and the value is the desired number of warm instances (Integer).
+averageWarmCompletionTime: A map where the key is the lambda function name (String) and the value is the average time it takes for a warm invocation</div>
+                    </li>
+                    <li class="content">
+                        <!-- Treeview: start -->
+                         <ul id="myUL">
+                            <li><span class="caret">surefire-reports</span>
+                                <ul class="nested">
+                                <li>com.example.algorithms.AlgorithmRestantantLongName</li>
+                                <li>TEST-com.example.algorithms.AlgorithmRestantantLongName</li>
+                                <li><span class="caret">maven-status</span>
+                                    <ul class="nested">
+                                        <li><span class="caret">maven-compiler-plugin</span>
+                                            <ul class="nested">
+                                            <li>createdFiles.lst</li>
+                                            <li>inputFiles.lst</li>
+                                            </ul>
+                                        </li>
+                                         <li>maven-compiler-plugin</li>
+                                        <li>testCompile</li>
+                                    </ul>
+                                </li>  
+                                </ul>
+                            </li>
+                            <li><span class="caret">src</span>
+                                <ul class="nested">
+                                <li><span class="caret">test</span>
+                                    <ul class="nested">
+                                        <li><span class="caret">java</span>
+                                            <ul class="nested">
+                                                <span class="caret">example</span>
+                                                <ul class="nested">
+                                                    <span class="caret">algorithms</span>
+                                                    <ul class="nested">
+                                                        <li class="nestedLi"><a class="icon_blue" href="javascript:void(0)">AlgorithmRiddlesTest.java</a></li>
+                                                    </ul>
+                                                </ul>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>  
+                                </ul>
+                            </li>
+                            </ul>
+                        <!-- Treeview: end -->
+                    </li>
+                    <li class="content">CCCCCCCCCC</li>
+                </ul>
+          
+            </aside>
+            <main>
+                <section class="mainColSection">
+                    <div class="tabs">
+                        <ul id="mainTabs">
+                            <li class="active"><a class="icon icon_icon_gemini_prompt" href="javascript:void(0)">&nbsp;</a> Gemini Prompt</li>
+                            <li><a class="icon icon_algorithm" href="javascript:void(0)">&nbsp;</a> AlgorithmRiddles.java</li>
+                            <li><a class="icon icon_algorithm" href="javascript:void(0)">&nbsp;</a> InputFiles.lst</li>
+                        </ul>
+                    </div>
+                    <ul id="mainTabsContent" class="tabsContent">
+                        <li class="content active">
+                            <p>Please make me a function that keeps lambdas warm. I’ll ask you to update the code with additional prompts. Your response should ony be Java.
+                                </p>
+                                <p>
+                                    <a class="icon icon_icon_gemini_prompt setPos" href="javascript:void(0)">&nbsp;</a><textarea class="prompt"></textarea>
+                                </p>
+                            </li>
+                        <li class="content">
+<textarea class="javaFile">
+public boolean isPalindrome(int x) {
+// Negative numbers are not palindromes 
+if (x < 0) { 
+return false; 
+} 
+// Numbers ending with 0 are not palindromes unless the number is 0 
+if (x != 0 && x % 10 == 0) { 
+return false; 
+} 
+int reversedHalf = 0; 
+while (x > reversedHalf) {}
+}
+</textarea>
+                        </li>
+                        <li class="content">
+                            <textarea class="javaFile">
+// Negative numbers are not palindromes 
+public boolean isPalindrome(int x) {
+if (x < 0) { 
+return false; 
+} 
+// Numbers ending with 0 are not palindromes unless the number is 0 
+if (x != 0 && x % 10 == 0) { 
+return false; 
+} 
+int reversedHalf = 0; 
+while (x > reversedHalf) {}
+}
+</textarea>
+                        </li>
+                    </ul>
+                    <div class="btnSection">
+                        <div class="btnSectionLeft"><!-- icon_generate_output -->
+                            <button class="btn btnLight"><a class="icon icon_generate_output" href="javascript:void(0)">&nbsp;</a> Generate Output</button>
+                            <button class="btn btnLight"><a class="icon icon_test_case" href="javascript:void(0)">&nbsp;</a> Test Code</button>
+                        </div>
+                        <div class="btnSectionRight">
+                            <button class="btn btnDark">Submit Score</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="mainColSection">
+                    <div class="tabs">
+                        <ul id="mainTabsBottom">
+                            <li class="active"><a class="icon icon_gemini_response" href="javascript:void(0)">&nbsp;</a> Gemini Response</li>
+                            <li><a class="icon icon_build_log" href="javascript:void(0)">&nbsp;</a> Build Log</li>
+                        </ul>
+                    </div>
+                    <ul id="mainTabsBottomContent" class="tabsContent">
+                        <li class="content active">
+                            <textarea class="javaFile">
+// Negative numbers are not palindromes 
+public boolean isPalindrome(int x) {
+if (x < 0) { 
+return false; 
+} 
+// Numbers ending with 0 are not palindromes unless the number is 0 
+if (x != 0 && x % 10 == 0) { 
+return false; 
+} 
+int reversedHalf = 0; 
+while (x > reversedHalf) {}
+}
+</textarea>
+                        </li>
+                        <li class="content">
+                           <p>
+                            > Generating output based on prompt: "Please make me a function that keeps lambdas warm. I’ll ask you to update the code with additional prompts. Your response should ony be Java.” 
+
+1. String Reversal 
+Method Signature: public String 
+reverseString(String input) 
+Description: Implement a method that takes
+a single string as input and returns a new
+string with the characters in reverse
+ order.
+> Generating output based on prompt: "Please make me a function that keeps lambdas warm. I’ll ask you to update the code with additional prompts. Your response should ony be Java.” 
+
+1. String Reversal 
+Method Signature: public String 
+reverseString(String input) 
+Description: Implement a method that takes
+a single string as input and returns a new
+string with the characters in reverse
+ order. 
+
+
+                           </p>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+            <!-- <main>
+                <section>section</section>
+                <section>
+                    <section>section</section>
+                    <section>section</section>
+                </section>
+            </main> -->
+        </section>
+    </div>
+    <script src="./js/custom.js"></script>
+    <script src="./js/progressbar.js"></script>
+    <script>
+        /* call progress bar function */
+        progressBarCall(50, '.bar1', '#d34e3b')
+        progressBarCall(20, '.bar2', '#fdc220')
+        progressBarCall(80, '.bar3', '#9bbc6d')
+        progressBarCall(10, '.bar4', '#d34e3b')
+        /* call page  */
+        mainContentHeight(60, 75, '.mainContent')
+        createTab('myList', 'myListContent', '350px')
+        createTab('mainTabs', 'mainTabsContent', '130px')
+        createTab('mainTabsBottom', 'mainTabsBottomContent', '130px')
+
+        /* treeView */
+        var toggler = document.getElementsByClassName("caret");
+        var i;
+        for (i = 0; i < toggler.length; i++) {
+        toggler[i].addEventListener("click", function() {
+            this.parentElement.querySelector(".nested").classList.toggle("active");
+            this.classList.toggle("caret-down");
+        });
+        }
+    </script>
+</body>
+</html>
